@@ -2774,6 +2774,7 @@
   /* Body-composition goal summary band (tappable to edit) — end */
 
   /* Body tab overview: Now → composition goal → protein, in chain order */
+  .body-page { padding: 18px 24px 0; }
   .bodyov { margin-bottom: 14px; }
   .bodyov-eyebrow {
     font-size: 10.5px;
@@ -2788,6 +2789,25 @@
     gap: 10px;
     flex-wrap: wrap;
     padding: 2px 2px 12px;
+  }
+  .bodyov-progress {
+    flex-basis: 100%;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .meal-spread {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .meal-spread.met { color: var(--sage); font-weight: 600; }
+  .settings-build {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin: 22px 0 8px;
+    letter-spacing: 0.04em;
   }
   .bodyov-now-vals {
     font-size: 15px;
@@ -3659,7 +3679,7 @@
           </button>
           <button class="card-option" data-val="recomp">
             <div class="card-option-title">Lose fat + build muscle</div>
-            <div class="card-option-desc">Body recomposition — protein needs run highest here</div>
+            <div class="card-option-desc">Body recomposition — high protein, at steady weight</div>
           </button>
         </div>
       </div>
@@ -3866,6 +3886,8 @@
 
 /* ============ Constants ============ */
 const STORAGE_KEY = "hyalo-v1";
+// Bump on every release. The update check compares this against the live file.
+const HYALO_BUILD = "2026.12.19";
 // Bumped whenever the goal-calculation logic changes, so existing users get
 // a one-time notice. v2 = evidence-based protein ladder (build/recomp lowered).
 const CALC_VERSION = 3;
@@ -4008,7 +4030,7 @@ const LEARN_CATEGORIES = [
           <p>It cushions and lubricates. Water-based synovial fluid lets joints glide, cerebrospinal fluid suspends and protects the brain, and the discs between your vertebrae depend on water content to stay springy. Even the eyes, mouth, and digestive tract rely on watery secretions to function and to keep tissue from drying and cracking.</p>
           <p>It carries waste out. The kidneys filter the entire blood supply many times a day, using water to flush urea, excess salts, and other byproducts into urine. Adequate fluid keeps that filtration efficient and urine dilute; chronic shortfall concentrates it and, over time, raises the risk of kidney stones and urinary problems.</p>
           <p>The cost of running even slightly low is real and quick. A fluid deficit of just 1–2% of body weight — about the point where healthy people first feel thirsty — is enough to measurably impair concentration, short-term memory, mood, and physical output. Reaction time slows, perceived effort rises, and endurance falls. You don't have to be dramatically dehydrated to feel duller and weaker; the early decline is subtle and easy to misattribute to tiredness or hunger.</p>
-          <p>How much you actually need is not a single universal number. It shifts with body size, activity, climate, altitude, illness, pregnancy, and even diet — fruits, vegetables, soups, and other water-rich foods can supply a meaningful share of daily intake, while caffeine and alcohol nudge it the other way. A calculated target is a sensible starting point, but your body's own signals are the better long-run gauge.</p>
+          <p>How much you actually need is not a single universal number. It shifts with body size, activity, climate, altitude, illness, pregnancy, and even diet — fruits, vegetables, soups, and other water-rich foods can supply a meaningful share of daily intake, while alcohol increases fluid loss (caffeine, at the amounts regular coffee and tea drinkers take, has little net effect). A calculated target is a sensible starting point, but your body's own signals are the better long-run gauge.</p>
         `,
       },
       {
@@ -4016,11 +4038,11 @@ const LEARN_CATEGORIES = [
         title: "How your water goal is calculated",
         summary: "Hyalo starts from 0.4 ounces per pound of bodyweight, then adds for activity and hot climates — both scaled to your size. It's a research-aligned baseline, not a rigid rule.",
         detail: `
-          <p>The baseline is your bodyweight in pounds multiplied by 0.4, expressed in ounces. For a 150-pound person that comes to 60 ounces a day before any adjustments. This is a deliberately moderate anchor that sits comfortably within mainstream hydration guidance and tends to track well with what healthy, lightly-active people need from fluids alone.</p>
+          <p>The baseline is your bodyweight in pounds multiplied by 0.4, expressed in ounces. For a 150-pound person that comes to 60 ounces a day before any adjustments. This is a deliberately moderate anchor. For comparison, the US National Academies put adequate daily intake from drinks at roughly 74 ounces for women and 100 ounces for men (about 80% of total water; food supplies the rest), so the baseline plus a typical activity adjustment lands close to that guidance.</p>
           <p>It scales with bodyweight because larger bodies genuinely hold and turn over more water. More body mass means more blood volume, more tissue to perfuse, more surface area losing moisture to the air, and a higher resting metabolic rate that produces more heat to dissipate. A flat recommendation — the familiar "eight glasses for everyone" — ignores that a 120-pound and a 220-pound person have meaningfully different requirements. Tying the baseline to weight builds that difference in from the start.</p>
-          <p>Activity adds to the baseline, and crucially that addition also scales to your size, because a heavier body sweats more to do the same work. Harder, longer, or more frequent training pushes the figure up; a mostly sedentary day leaves it at baseline. The adjustment is an estimate of typical sweat losses for a given effort level, not a precise accounting of any single session — for that, the hydration-and-exercise topic covers measuring your own sweat rate.</p>
-          <p>Hot or humid climate adds more still. Heat raises sweat output directly, and humidity makes sweat evaporate less efficiently, so you produce even more of it trying to cool down. The result is higher fluid turnover across the whole day, not just during exercise, which is why a warm environment nudges the target upward on its own.</p>
-          <p>Pregnancy and breastfeeding add fixed amounts on top, reflecting the genuine extra demand of those stages — expanded blood volume and amniotic fluid in pregnancy, and the water cost of producing milk while nursing. These additions are flat rather than weight-scaled because the demand comes from the physiological state, not from body size.</p>
+          <p>Your everyday activity level — how much you move outside of workouts — adds to the baseline: 4, 8, 12 or 16 ounces for light, moderate, high or very high, sized for a 150-pound person and scaled to your weight, because a heavier body sweats more to do the same work. Sedentary adds nothing. Workouts are separate: each one you log adds 16, 24 or 32 ounces per hour for light, moderate or hard effort, on that day only. If you track alcohol, each drink adds 5 ounces, roughly the extra fluid a standard drink costs you.</p>
+          <p>Hot or humid climate adds more still — 16 ounces at 150 pounds, scaled to your weight. Heat raises sweat output directly, and humidity makes sweat evaporate less efficiently, so you produce even more of it trying to cool down. The result is higher fluid turnover across the whole day, not just during exercise, which is why a warm environment nudges the target upward on its own.</p>
+          <p>Pregnancy adds 10 ounces and breastfeeding 32, reflecting the genuine extra demand of those stages — expanded blood volume and amniotic fluid in pregnancy, and the water cost of producing milk while nursing. These additions are flat rather than weight-scaled because the demand comes from the physiological state, not from body size.</p>
           <p>None of this is a quota you must hit to the ounce, and overshooting by a lot isn't virtuous. The single most honest hydration signal is the color of your urine: pale straw means you're on track, consistently dark suggests drinking more, and water-clear all day means you can ease off. Thirst, energy, and how you feel during training round out the picture. Think of the number as scaffolding that gets you in the right neighborhood — your body has the final say, and learns to tell you what it needs.</p>
         `,
       },
@@ -4100,7 +4122,7 @@ const LEARN_CATEGORIES = [
         summary: "Hyalo sets protein in grams per pound of body weight, from your goal: 0.70 g/lb for general health up to 1.0 g/lb for fat loss. That spans the research range where muscle benefit lives (about 0.73–1.0 g/lb), capped where it plateaus.",
         detail: `
           <p>The headline numbers come from a large body of sports-nutrition research. A major 2018 meta-analysis (Morton et al.) found the muscle-building benefit of protein levels off around 0.73 grams per pound of body weight per day, with the upper edge of the estimate near 1.0 g/lb. Below that range, muscle-building is often under-supported; above it, the returns flatten out. Hyalo keeps every rate inside it.</p>
-          <p>The math is simple on purpose: your weight in pounds times a rate. Your everyday goal uses your current weight. If you set a goal body composition on the Body tab, the planner uses your projected goal weight instead — that's where body fat enters the picture, so someone carrying more fat than they intend to keep isn't fed for weight they plan to lose.</p>
+          <p>The math is simple on purpose: your weight in pounds times a rate. Protein needs follow lean tissue, and the per-pound research was done mostly in lean-to-average people, where total weight and lean mass give nearly the same answer. So for most people Hyalo simply uses your current weight. Above 32% body fat for women or 25% for men — where the "higher body fat" range begins — total weight starts to overstate what you need, so Hyalo uses an adjusted weight instead: what you would weigh at that threshold with the muscle you have now. If you haven't entered body fat, your current weight is used. And if you set a goal body composition on the Body tab, the planner uses your projected goal weight, so you're fed for the body you're building toward.</p>
           <p>Your stated goal sets the rate: general health 0.70 g/lb, maintain 0.80, build 0.90, recomposition 0.95, and fat loss 1.00. Building muscle needs raw material for growth. Fat loss sits highest because in a calorie deficit, ample protein is the single most important dietary factor protecting muscle from being broken down alongside the fat. Recomposition — losing fat while building muscle at roughly steady weight — sits just below it. Maintenance is lower, since you're sustaining rather than constructing.</p>
           <p>These rates already assume you train, so neither your everyday activity level nor individual workouts add protein on top — counting training twice would push the target past the point where it helps. For older adults, ageing muscle responds less readily to protein (the anabolic resistance described in the muscle-synthesis topic); expert groups recommend at least 0.45–0.55 g/lb, and every Hyalo rate is already above that.</p>
           <p>There's a cap at 1.0 g/lb because benefit plateaus. Past that point, additional protein does little for muscle and mostly displaces the carbohydrates and fats that fuel training and overall health. Capping the target keeps the recommendation honest rather than chasing an ever-higher number that delivers diminishing value, a point the upper-limit topic develops.</p>
@@ -4117,7 +4139,7 @@ const LEARN_CATEGORIES = [
           <p>Each feeding benefits from clearing a threshold to maximally switch on synthesis — very roughly 25–40 grams of quality protein, with larger or older individuals at the higher end, since more muscle mass and age-related anabolic resistance both raise the dose needed. Servings well below that threshold still count toward your daily total and still contribute, but they stimulate the building response less per sitting. The practical implication is to aim for solid, threshold-clearing portions at your main meals rather than grazing on small amounts.</p>
           <p>The post-workout "window" is real but far more generous than the old advice suggested. Rather than a frantic 30-minute rush, think in terms of getting a good protein-containing meal within a few hours on either side of training — the muscle's heightened sensitivity to protein lasts a day or more, so there's ample time. The one situation where sooner is genuinely better is training fasted, after many hours without food, where providing protein reasonably soon afterward makes more difference than it does when you've already eaten.</p>
           <p>An overnight consideration is worth a mention: the long stretch of sleep is the body's longest daily fast, and synthesis can dip toward the end of it. A protein-containing meal before bed, particularly a slower-digesting source, can support overnight synthesis for those optimizing the margins. It's a fine-tuning detail, not a requirement.</p>
-          <p>The practical synthesis of all this is simple. Hit your daily protein target first — that's the rock. Then, if it's easy, divide it into three or four balanced, threshold-clearing meals across the day, including one reasonably near your training. But never let timing rules add stress, restrict your eating, or cause you to undereat protein overall in pursuit of a perfect schedule. The total is what moves the needle; the timing just polishes it.</p>
+          <p>The practical synthesis of all this is simple. Hit your daily protein target first — that's the rock. Then, if it's easy, divide it into three or four balanced, threshold-clearing meals across the day, including one reasonably near your training. Hyalo's Today log counts your 25 g+ meals for you (anything logged within an hour counts as one meal). But never let timing rules add stress, restrict your eating, or cause you to undereat protein overall in pursuit of a perfect schedule. The total is what moves the needle; the timing just polishes it.</p>
         `,
       },
       {
@@ -4197,9 +4219,9 @@ const LEARN_CATEGORIES = [
         detail: `
           <p>Lean body mass is your total weight minus fat mass: skeletal muscle, bone, organs, connective tissue, and the water contained within them. When people speak of preserving or building "lean mass," they're usually referring specifically to skeletal muscle, the portion that is most trainable and most responsive to diet and exercise — but the broader category includes everything in you that isn't fat.</p>
           <p>Lean tissue is the engine of your metabolism. Muscle and organs are metabolically active, burning energy continuously even at rest, and they account for the large majority of your resting energy expenditure. More muscle means a modestly higher resting burn, but the more important effect is qualitative: a body with more muscle handles fuel better, storing carbohydrate as glycogen and improving insulin sensitivity, so that the food you eat is more readily used and less readily stored as fat.</p>
-          <p>It's also the tissue that dietary protein serves, since muscle and organs are what use amino acids while fat tissue largely does not. Hyalo sets protein per pound of body weight for simplicity, and brings lean mass in through the goal planner: your current lean mass plus your muscle target gives a goal weight, and protein is set for that body rather than for fat you plan to lose. The protein-goal topic covers the rates.</p>
+          <p>It's also the tissue that dietary protein serves, since muscle and organs are what use amino acids while fat tissue largely does not. Hyalo sets protein per pound of body weight for simplicity, and brings lean mass in two ways: above the higher-body-fat threshold it adjusts your weight to reflect your lean mass, and the goal planner adds your muscle target to your current lean mass to get a goal weight, so protein is set for that body rather than for fat you plan to lose. The protein-goal topic covers the rates.</p>
           <p>Protecting lean mass is the quiet, central goal of well-executed fat loss. If you lose weight carelessly — through crash dieting with inadequate protein and no resistance training — a substantial fraction of what you shed can be muscle rather than fat, leaving you lighter but weaker, with a slower metabolism and a softer appearance. Lose weight with enough protein and a real training stimulus, and you keep the lean mass while the fat departs. That difference is exactly what separates merely looking "smaller" from looking and being "leaner" and stronger.</p>
-          <p>Lean mass also tends to decline with age unless actively defended. From roughly midlife onward, adults gradually lose muscle — a process called sarcopenia — at a pace that accelerates if nothing counteracts it, eroding strength, mobility, metabolic health, and independence. The decline is not inevitable in the way it's often assumed to be: resistance training and adequate protein meaningfully slow it, and can build muscle even late in life. This is a major reason both matter more, not less, as the years pass, and why protein targets include a higher floor for older adults.</p>
+          <p>Lean mass also tends to decline with age unless actively defended. From roughly midlife onward, adults gradually lose muscle — a process called sarcopenia — at a pace that accelerates if nothing counteracts it, eroding strength, mobility, metabolic health, and independence. The decline is not inevitable in the way it's often assumed to be: resistance training and adequate protein meaningfully slow it, and can build muscle even late in life. This is a major reason both matter more, not less, as the years pass.</p>
           <p>Building lean mass is genuinely slow, bounded by biology — a reality the muscle-gain-rate topic covers — but maintaining it is very achievable, and the payoff is broad. Beyond strength and appearance, more muscle supports better blood-sugar control, denser bones (since loading the skeleton stimulates bone maintenance), greater resilience to injury and illness, and a higher quality of life over the long run. Lean mass is, in a real sense, the tissue of health, not just of aesthetics.</p>
         `,
       },
@@ -4336,8 +4358,8 @@ const LEARN_CATEGORIES = [
         summary: "Both goals start from your profile. Water scales from body weight; protein is body weight times a per-pound rate for your goal. Workouts add water, and you can always override either number manually.",
         detail: `
           <p>Everything begins with your profile — weight, body composition, activity level, goal, climate, and a few other details. From those inputs, Hyalo derives two personalized daily targets rather than handing you generic, one-size-fits-all numbers. The aim is a starting point that already reflects your body and intentions, which you can then refine as you learn what works for you.</p>
-          <p>The water target is built from bodyweight. It starts at a baseline of 0.4 ounces per pound, then adds for activity and for hot or humid climates — both of those additions scaled to your size, since a larger body sweats more for the same conditions — plus fixed amounts for pregnancy or breastfeeding, which reflect the demands of those stages rather than body size. The dedicated water-goal topic walks through the full reasoning and the all-important caveat that urine color, not the number, is the real signal.</p>
-          <p>The protein target is your weight in pounds times a rate set by your goal — 0.70 to 1.0 g/lb, inside the research-backed range for active people and capped where the benefit plateaus. If you plan around a goal body composition, your projected goal weight is used instead of today's. The protein-goal and how-much-is-too-much topics cover the details and the limits.</p>
+          <p>The water target is built from bodyweight. It starts at a baseline of 0.4 ounces per pound, then adds for your everyday activity level and for hot or humid climates — both scaled to your size, since a larger body sweats more for the same conditions — plus fixed amounts for pregnancy (10 oz) or breastfeeding (32 oz). Logged workouts and, if you track it, alcohol add to that day's water goal only. The dedicated water-goal topic walks through the full reasoning and the all-important caveat that urine color, not the number, is the real signal.</p>
+          <p>The protein target is your weight in pounds times a rate set by your goal — 0.70 to 1.0 g/lb, inside the research-backed range for active people and capped where the benefit plateaus. Above 32% body fat for women or 25% for men, an adjusted weight is used so fat isn't counted as tissue that needs feeding, and if you plan around a goal body composition, your projected goal weight is used instead of today's. The protein-goal and how-much-is-too-much topics cover the details and the limits.</p>
           <p>Workouts then add water to that day's goal — 16, 24 or 32 ounces per hour for light, moderate or hard sessions, in line with typical sweat rates. They don't add protein: the daily rate already assumes you train, and the protein used during a session is small. The bump applies only to the day you log the workout, so an easy day stays at baseline and a hard day reflects the real extra fluid you lost.</p>
           <p>A deliberate design choice is that biology-bound quantities aren't treated as preferences you set. Muscle is built at a rate the body dictates, not one you can choose, so Hyalo doesn't ask you to specify a muscle-gain timeframe — the muscle-gain-rate topic explains why pace isn't a dial you can turn. Likewise, the protein and water calculations encode established physiology rather than letting arbitrary inputs drive unrealistic numbers; the goal is accuracy, not flattery.</p>
           <p>None of it is locked. You can override either goal with a figure of your own, and a planner can set protein around a specific goal body-fat target if you want your intake oriented toward where you're headed rather than where you are. When you change a planner-based goal, the related numbers update together so your targets never silently disagree. And past days keep whatever goal applied at the time, so changing things going forward never rewrites your history — the calculations are a thoughtful foundation, but the final say, and the record of what you actually did, remain yours.</p>
@@ -4348,7 +4370,7 @@ const LEARN_CATEGORIES = [
         title: "Realistic muscle gain rates",
         summary: "Muscle builds slowly — very roughly 1–2 lbs per month for beginners, slowing to a fraction of that for trained lifters. This is a biological ceiling that no amount of extra protein or effort can rush.",
         detail: `
-          <p>Building muscle is genuinely slow, and the pace is set by biology rather than by how badly you want it or how hard you try. As a rough orientation, a true beginner training and eating well might gain on the order of one to two pounds of muscle per month in their first months — and that rate is among the fastest they will ever experience. The "newbie gains" period is real, but it's also the exception, not the norm, for what muscle growth looks like over a lifetime.</p>
+          <p>Building muscle is genuinely slow, and the pace is set by biology rather than by how badly you want it or how hard you try. As a rough orientation, a true beginner training and eating well might gain on the order of one to two pounds of muscle per month in their first months (women, on average, about half that in absolute terms) — and that rate is among the fastest they will ever experience. The "newbie gains" period is real, but it's also the exception, not the norm, for what muscle growth looks like over a lifetime.</p>
           <p>The rate decelerates sharply as you advance, in a well-documented pattern. After roughly the first year of consistent training, the body's capacity to add new muscle drops substantially: an intermediate lifter might gain around half the beginner rate, and a long-trained, near-ceiling lifter a small fraction again — progress measured in a handful of pounds across an entire year rather than month to month. Each year of training brings you closer to your genetic limit, and the closer you get, the slower the remaining gains arrive.</p>
           <p>The ceiling is also bounded by factors entirely outside your control. Genetics set much of your muscular potential and how fast you approach it; age, sex, and hormones all shape the rate. Men generally build muscle faster than women in absolute terms, largely due to testosterone, and younger trainees tend to progress faster than older ones. Two people following the identical program with identical effort can gain at noticeably different speeds for reasons that have nothing to do with discipline — which is worth remembering before comparing your progress to anyone else's.</p>
           <p>Crucially, you cannot buy speed with surplus. Once your protein and training needs are met, eating more protein, more total food, or doing more training volume does not accelerate muscle gain beyond the biological limit — the body can only build muscle so fast, and the excess energy is largely stored as fat instead. This is the direct rationale for why Hyalo doesn't ask you to set a muscle-gain timeframe: the pace simply isn't a preference you can dial in, and pretending otherwise would invite overeating in pursuit of a rate that physiology won't allow.</p>
@@ -4411,7 +4433,7 @@ const BOOSTERS = [
 // Bump when the protein math changes in a way that should re-derive existing
 // saved plans. v2 = lean-mass × g/kg-FFM model. v3 = g per lb of body weight
 // (2026-10 audit: v2 stacked activity and workout adders past the evidence range).
-const PROTEIN_MODEL_VERSION = 3;
+const PROTEIN_MODEL_VERSION = 4;   // v4: body-fat threshold on the protein basis
 const DEFAULT_STATE = () => ({
   hasOnboarded: false,
   disclaimerAck: false,   // one-time health-disclaimer acknowledgment
@@ -4681,18 +4703,31 @@ function computeWaterGoal(p) {
   if (p.pregnancy === "breastfeeding") oz += 32;
   return Math.round(oz);
 }
-function waterBreakdown(p) {
-  const baseline = Math.round(p.weight_lb * 0.4);
+// The water goal's parts, exactly as computeWaterGoal builds them: activity and
+// climate scaled to weight (the 150-lb figures are only the reference), then
+// rounded so the displayed lines always sum to the real goal. Any rounding
+// remainder goes to the largest scaled line, never to the fixed amounts.
+function waterGoalParts(p) {
   const scale = p.weight_lb / WATER_BUMP_REF;
-  const activity150 = { sedentary: 0, light: 4, moderate: 8, high: 12, athlete: 16 }[p.activity];
-  const activityBump = Math.round(activity150 * scale);
-  const climateBump = p.climate === "hot" ? Math.round(16 * scale) : 0;
-  const pregBump = p.pregnancy === "pregnant" ? 10 : (p.pregnancy === "breastfeeding" ? 32 : 0);
-  const parts = [`Baseline ${baseline}oz (weight × 0.4)`];
-  if (activityBump) parts.push(`Activity +${activityBump}oz (${ACTIVITY_LABELS[p.activity].toLowerCase()})`);
-  if (climateBump) parts.push(`Climate +${climateBump}oz (hot/humid)`);
-  if (pregBump) parts.push(`+${pregBump}oz (${p.pregnancy})`);
-  return parts.join(" · ");
+  const activity150 = { sedentary: 0, light: 4, moderate: 8, high: 12, athlete: 16 }[p.activity] || 0;
+  const parts = { baseline: Math.round(p.weight_lb * 0.4), activity: Math.round(activity150 * scale),
+                  climate: p.climate === "hot" ? Math.round(16 * scale) : 0,
+                  lifeStage: p.pregnancy === "pregnant" ? 10 : (p.pregnancy === "breastfeeding" ? 32 : 0) };
+  const diff = computeWaterGoal(p) - (parts.baseline + parts.activity + parts.climate + parts.lifeStage);
+  if (diff) {
+    if (parts.activity) parts.activity += diff;
+    else if (parts.climate) parts.climate += diff;
+    else parts.baseline += diff;
+  }
+  return parts;
+}
+function waterBreakdown(p) {
+  const w = waterGoalParts(p);
+  const out = [`Baseline ${w.baseline}oz (0.4 oz × ${p.weight_lb} lb)`];
+  if (w.activity) out.push(`Activity +${w.activity}oz (${ACTIVITY_LABELS[p.activity].toLowerCase()})`);
+  if (w.climate) out.push(`Climate +${w.climate}oz (hot/humid)`);
+  if (w.lifeStage) out.push(`+${w.lifeStage}oz (${p.pregnancy})`);
+  return out.join(" · ");
 }
 /* ============ Body composition (optional protein refinement) ============
    Body-fat bands feed the goal planner (goal weight from lean mass); total bodyweight overshoots for higher-body-fat
@@ -4756,21 +4791,25 @@ function waterGoalSource() {
 function fmtOz(n, sign) { return `${sign && n > 0 ? "+" : ""}${n}<span class="u">oz</span>`; }
 function fmtG(n, sign)  { return `${sign && n > 0 ? "+" : ""}${n}<span class="u">g</span>`; }
 function waterBreakdownRows(p) {
-  const rows = [];
-  rows.push({ label: "40% of your bodyweight", value: fmtOz(Math.round(p.weight_lb * 0.4)) });
-  const aBump = { sedentary: 0, light: 4, moderate: 8, high: 12, athlete: 16 }[p.activity];
-  if (aBump > 0) rows.push({ label: `${ACTIVITY_LABELS[p.activity]} activity`, value: fmtOz(aBump, true) });
-  if (p.climate === "hot") rows.push({ label: "Hot climate", value: fmtOz(16, true) });
-  if (p.pregnancy === "pregnant") rows.push({ label: "Pregnancy", value: fmtOz(10, true) });
-  else if (p.pregnancy === "breastfeeding") rows.push({ label: "Breastfeeding", value: fmtOz(32, true) });
+  const w = waterGoalParts(p);
+  const rows = [{ label: `0.4 oz × your weight (${p.weight_lb} lb)`, value: fmtOz(w.baseline) }];
+  if (w.activity) rows.push({ label: `${ACTIVITY_LABELS[p.activity]} activity`, value: fmtOz(w.activity, true) });
+  if (w.climate) rows.push({ label: "Hot climate", value: fmtOz(w.climate, true) });
+  if (p.pregnancy === "pregnant") rows.push({ label: "Pregnancy", value: fmtOz(w.lifeStage, true) });
+  else if (p.pregnancy === "breastfeeding") rows.push({ label: "Breastfeeding", value: fmtOz(w.lifeStage, true) });
   return rows;
 }
 function proteinBreakdownRows(p) {
   const rate = proteinRateLb(p);
-  const rows = [
-    { label: "Your weight", value: `${p.weight_lb}<span class="u">lb</span>` },
-    { label: `× ${rate.toFixed(2)} g/lb (${GOAL_LABELS[p.goal].toLowerCase()})`, value: `= ${fmtG(Math.round(p.weight_lb * rate))}` },
-  ];
+  const bf = currentBodyFat(p);
+  const ref = proteinReferenceWeight(p.weight_lb, bf, p);
+  const adjusted = ref !== p.weight_lb;
+  const rows = [{ label: "Your weight", value: `${p.weight_lb}<span class="u">lb</span>` }];
+  if (adjusted) rows.push({
+    label: `Adjusted for body fat (${Math.round(bf * 100)}% → ${Math.round(proteinBfThreshold(p) * 100)}%)`,
+    value: `${Math.round(ref)}<span class="u">lb</span>`,
+  });
+  rows.push({ label: `× ${rate.toFixed(2)} g/lb (${GOAL_LABELS[p.goal].toLowerCase()})`, value: `= ${fmtG(Math.round(ref * rate))}` });
   if (p.pregnancy === "pregnant") rows.push({ label: "+ pregnancy", value: fmtG(PROTEIN_LIFESTAGE_G, true) });
   else if (p.pregnancy === "breastfeeding") rows.push({ label: "+ breastfeeding", value: fmtG(PROTEIN_LIFESTAGE_G, true) });
   return rows;
@@ -4945,7 +4984,7 @@ function projectedProteinGoal(p, goalBFPct, tier) {
   const safeBF = Math.min(Math.max(goalBFPct, 3), 60);
   const goalWeight = goalLean / (1 - safeBF / 100);
   // Same model as the base goal, fed your projected goal weight.
-  const protein = proteinForWeight(goalWeight, p);
+  const protein = proteinForWeight(proteinReferenceWeight(goalWeight, safeBF / 100, p), p);
   return {
     leanMass: Math.round(leanMass),
     muscleGain: Math.round(muscleGain),
@@ -5055,17 +5094,36 @@ function proteinRateLb(p) {
 function proteinLifeStage(p) {
   return (p.pregnancy === "pregnant" || p.pregnancy === "breastfeeding") ? PROTEIN_LIFESTAGE_G : 0;
 }
+// Body-fat threshold for the protein basis. Protein needs follow lean tissue;
+// the per-pound research was done mostly in lean-to-average people, where total
+// weight and lean mass agree. Above these cutoffs (where the "higher body fat"
+// band starts, matching ACE's obesity thresholds) total weight overstates need,
+// so protein is set on an adjusted weight: what you'd weigh at the threshold
+// with the lean mass you have now. Below it, or with body fat unknown, total
+// weight is used unchanged.
+const PROTEIN_BF_THRESHOLD = { F: 0.32, M: 0.25, X: 0.28 };
+function proteinBfThreshold(p) { return PROTEIN_BF_THRESHOLD[p.sex] ?? PROTEIN_BF_THRESHOLD.X; }
+function proteinReferenceWeight(weightLb, bf, p) {
+  const t = proteinBfThreshold(p);
+  if (bf == null || !(bf > t)) return weightLb;
+  return weightLb * (1 - bf) / (1 - t);
+}
 // One model for both the base goal and a goal plan; only the weight differs.
 function proteinForWeight(weightLb, p) {
   return Math.round(weightLb * proteinRateLb(p)) + proteinLifeStage(p);
 }
 function computeProteinGoal(p) {
-  return proteinForWeight(p.weight_lb, p);
+  return proteinForWeight(proteinReferenceWeight(p.weight_lb, currentBodyFat(p), p), p);
 }
 // One-line summary used during onboarding.
 function proteinBreakdown(p) {
   const rate = proteinRateLb(p);
-  const parts = [`${p.weight_lb} lb × ${rate.toFixed(2)} g/lb (${GOAL_LABELS[p.goal].toLowerCase()}) = ${Math.round(p.weight_lb * rate)}g`];
+  const bf = currentBodyFat(p);
+  const ref = proteinReferenceWeight(p.weight_lb, bf, p);
+  const basis = ref !== p.weight_lb
+    ? `${Math.round(ref)} lb (${p.weight_lb} lb adjusted for ${Math.round(bf * 100)}% body fat)`
+    : `${p.weight_lb} lb`;
+  const parts = [`${basis} × ${rate.toFixed(2)} g/lb (${GOAL_LABELS[p.goal].toLowerCase()}) = ${Math.round(ref * rate)}g`];
   if (proteinLifeStage(p)) parts.push(`+${PROTEIN_LIFESTAGE_G}g (${p.pregnancy})`);
   return parts.join(" · ");
 }
@@ -5849,6 +5907,7 @@ function renderToday() {
   wireInstallBanner();
   wireBodyCheckBanner();
   wireWindDownBanner();
+  wireUpdateBackupBanners();
   $("#open-goals-why")?.addEventListener("click", openGoalsExplainerModal);
   // Trigger ring animation after insertion
   requestAnimationFrame(() => {
@@ -6139,7 +6198,7 @@ function renderTodayLog(today) {
   }
   return `
   <div class="section">
-    <div class="section-head"><span class="section-title">Today's log</span></div>
+    <div class="section-head"><span class="section-title">Today's log</span>${renderMealSpread(today.protein)}</div>
     <div class="log-list">
       ${entries.map(e => logRow({
         kind: e.kind,
@@ -6150,6 +6209,29 @@ function renderTodayLog(today) {
       })).join("")}
     </div>
   </div>`;
+}
+
+// Protein spread: muscle synthesis responds per sitting, and roughly 25 g is
+// the low end of the dose that fully switches it on. Entries within an hour of
+// a meal's first entry count as that meal. Counts toward 3 — the low end of
+// the 3–4 meals the Learn library recommends.
+const MEAL_WINDOW_MIN = 60;
+const MEAL_MIN_G = 25;
+const MEAL_TARGET = 3;
+function proteinMeals(protein) {
+  const meals = [];
+  (protein || []).slice().sort((a, b) => new Date(a.ts) - new Date(b.ts)).forEach(e => {
+    const t = new Date(e.ts).getTime();
+    const cur = meals[meals.length - 1];
+    if (cur && t - cur.start <= MEAL_WINDOW_MIN * 60000) cur.g += e.g || 0;
+    else meals.push({ start: t, g: e.g || 0 });
+  });
+  return meals;
+}
+function renderMealSpread(protein) {
+  if (!protein || !protein.length) return "";
+  const n = proteinMeals(protein).filter(m => m.g >= MEAL_MIN_G).length;
+  return `<span class="meal-spread${n >= MEAL_TARGET ? " met" : ""}">${MEAL_MIN_G} g+ meals · ${n} of ${MEAL_TARGET}</span>`;
 }
 
 function wireTodayHandlers() {
@@ -7670,7 +7752,7 @@ function renderSettings() {
         <button class="settings-row" id="backup-data">
           <div class="settings-row-info">
             <div class="settings-row-label">Back up data</div>
-            <div class="settings-row-value">Save a copy of everything to a file</div>
+            <div class="settings-row-value">${backupStatusText()}</div>
           </div>
           <div class="settings-row-chev">›</div>
         </button>
@@ -7691,6 +7773,7 @@ function renderSettings() {
       </div>
       <button class="danger-btn" id="reset-all" style="margin-top:12px">Reset all data</button>
     </div>
+    <div class="settings-build">Hyalo · build ${HYALO_BUILD}</div>
   `;
   $("#main-content").innerHTML = html;
   wireSettingsHandlers();
@@ -7917,7 +8000,7 @@ function openProfileEdit(section, returnTo) {
             ["maintain", "Hold current weight & composition"],
             ["lose", "Preserve muscle in a calorie deficit"],
             ["build", "Gain lean mass with training"],
-            ["recomp", "Lose fat and build muscle — protein needs run highest here"],
+            ["recomp", "Lose fat and build muscle — high protein, at steady weight"],
           ].map(([v, desc]) => `
             <button class="card-option ${p.goal===v?'selected':''}" data-val="${v}">
               <div class="card-option-title">${GOAL_LABELS[v]}</div>
@@ -8048,7 +8131,7 @@ function backupData() {
   try {
     const file = new File([json], filename, { type: "application/json" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: "Hyalo backup" }).catch(() => {});
+      navigator.share({ files: [file], title: "Hyalo backup" }).then(markBackedUp).catch(() => {});
       return;
     }
   } catch (e) { /* File/share unsupported — fall through to download */ }
@@ -8063,6 +8146,7 @@ function backupData() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  markBackedUp();
   showToast("Backup downloaded");
 }
 
@@ -8336,8 +8420,10 @@ function renderGoalsUpdateBanner() {
 // Each banner's render fn already returns "" when it shouldn't show.
 function renderBanners(totals, goals) {
   return [
+    renderUpdateBanner(),                   // a newer build is live: one tap to load it
     renderWindDownBanner(totals, goals),   // time-critical: evening cram avoidance
     renderBodyCheckBanner(),                // cyclical: refresh weight/body comp
+    renderBackupBanner(),                   // cyclical: data lives only on this device
     renderInstallBanner(),                  // persistent: PWA install prompt
   ].filter(html => html && html.trim()).slice(0, 2).join("");
 }
@@ -8403,6 +8489,102 @@ function renderWindDownBanner(totals, goals) {
 function wireWindDownBanner() {
   $("#winddown-close")?.addEventListener("click", () => {
     state.windDownDismissedDate = todayKey();
+    save();
+    render();
+  });
+}
+
+/* ============ Update check ============
+   GitHub Pages and the iOS Home Screen app both cache the page, so a new
+   release can sit unseen. On open (and on return to the app, at most every
+   30 min) fetch the live file straight from the network; cache:"reload" also
+   refreshes the browser's copy, so the reload that follows gets the new build. */
+let _updateBuild = null;
+let _lastUpdateCheck = 0;
+async function checkForUpdate() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  if (Date.now() - _lastUpdateCheck < 30 * 60000) return;
+  _lastUpdateCheck = Date.now();
+  try {
+    const res = await fetch(location.pathname, { cache: "reload" });
+    if (!res.ok) return;
+    const m = (await res.text()).match(/const HYALO_BUILD = "([^"]+)"/);
+    if (m && m[1] !== HYALO_BUILD && m[1] !== _updateBuild) {
+      _updateBuild = m[1];
+      if (state.hasOnboarded) render();
+    }
+  } catch (e) { /* offline — try again next time */ }
+}
+function renderUpdateBanner() {
+  if (!_updateBuild) return "";
+  return `
+    <div class="install-banner" id="update-banner">
+      <div class="install-banner-icon update-banner-icon">↑</div>
+      <div class="install-banner-text">
+        <div class="install-banner-title">New version ready</div>
+        <div class="install-banner-sub">Your data stays put.</div>
+      </div>
+      <button class="install-banner-show" id="update-now">Update</button>
+    </div>
+  `;
+}
+
+/* ============ Backup reminder ============
+   Everything lives in this browser's storage. Ask the browser to keep it
+   (exempts it from automatic eviction where supported), and nudge a backup
+   every 3 weeks once there's history worth losing. */
+const BACKUP_EVERY_DAYS = 21;
+const BACKUP_SNOOZE_DAYS = 7;
+function requestPersistentStorage() {
+  try {
+    if (navigator.storage?.persist) {
+      navigator.storage.persisted().then(already => { if (!already) navigator.storage.persist(); }).catch(() => {});
+    }
+  } catch (e) { /* unsupported */ }
+}
+function daysSince(iso) {
+  return iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86400000) : null;
+}
+function backupStatusText() {
+  const d = daysSince(state.lastBackupAt);
+  if (d == null) return "Not backed up yet";
+  if (d === 0) return "Last backup today";
+  if (d === 1) return "Last backup yesterday";
+  return `Last backup ${d} days ago`;
+}
+function backupDue() {
+  if (!state.hasOnboarded) return false;
+  if (state.backupSnoozeUntil && Date.now() < new Date(state.backupSnoozeUntil).getTime()) return false;
+  const loggedDays = Object.values(state.log || {}).filter(d => (d.water?.length || 0) + (d.protein?.length || 0) > 0).length;
+  if (loggedDays < 7) return false;
+  const d = daysSince(state.lastBackupAt);
+  return d == null || d >= BACKUP_EVERY_DAYS;
+}
+function renderBackupBanner() {
+  if (!backupDue()) return "";
+  return `
+    <div class="install-banner" id="backup-banner">
+      <div class="install-banner-icon update-banner-icon">⤓</div>
+      <div class="install-banner-text">
+        <div class="install-banner-title">Back up your data</div>
+        <div class="install-banner-sub">${backupStatusText()}. It only lives on this phone.</div>
+      </div>
+      <button class="install-banner-show" id="backup-now">Back up</button>
+      <button class="install-banner-close" id="backup-later" aria-label="Remind me later">×</button>
+    </div>
+  `;
+}
+function markBackedUp() {
+  state.lastBackupAt = new Date().toISOString();
+  state.backupSnoozeUntil = null;
+  save();
+  render();
+}
+function wireUpdateBackupBanners() {
+  $("#update-now")?.addEventListener("click", () => location.reload());
+  $("#backup-now")?.addEventListener("click", backupData);
+  $("#backup-later")?.addEventListener("click", () => {
+    state.backupSnoozeUntil = new Date(Date.now() + BACKUP_SNOOZE_DAYS * 86400000).toISOString();
     save();
     render();
   });
@@ -9243,6 +9425,18 @@ function renderBodyOverview(entries) {
   if (curBF != null) nowParts.push(`${curBF}% BF`);
   if (curWHR != null) nowParts.push(`${curWHR.toFixed(2)} WHR`);
 
+  // --- Progress: lean and fat mass, first composition entry → latest ---
+  const comp = entries.filter(m => m.weight_lb && m.bodyFatPct != null);
+  let progress = "";
+  if (comp.length >= 2) {
+    const first = comp[comp.length - 1], last = comp[0];
+    const lean = m => m.weight_lb * (1 - m.bodyFatPct / 100);
+    const fat = m => m.weight_lb * m.bodyFatPct / 100;
+    const sgn = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;
+    const since = new Date(first.ts).toLocaleDateString(undefined, { month: "short", day: "numeric", year: new Date(first.ts).getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+    progress = `<div class="bodyov-progress">Since ${since}: lean ${sgn(lean(last) - lean(first))} lb · fat ${sgn(fat(last) - fat(first))} lb</div>`;
+  }
+
   // --- Body composition goal ---
   const hasGoal = g.bodyFatPct != null || g.whr != null;
   let goalCard;
@@ -9297,6 +9491,7 @@ function renderBodyOverview(entries) {
       <div class="bodyov-now">
         <span class="bodyov-eyebrow">Now</span>
         <span class="bodyov-now-vals">${nowParts.join("  ·  ")}</span>
+        ${progress}
       </div>
       ${goalCard}
       ${proteinCard}
@@ -10065,6 +10260,8 @@ function init() {
     render();
     setTimeout(maybeShowBodyCompNotice, 600);
   }
+  requestPersistentStorage();
+  checkForUpdate();
   // Persistent health-disclaimer banner: wire its tap and set initial state.
   $("#disclaimer-banner")?.addEventListener("click", () => openDisclaimerModal());
   updateDisclaimerBanner();
@@ -10089,6 +10286,7 @@ function init() {
     if (!document.hidden && state.hasOnboarded) {
       maybeShowSplash();
       render();
+      checkForUpdate();
     }
   });
   // Auto-refresh every minute so day rollovers and greetings stay accurate
